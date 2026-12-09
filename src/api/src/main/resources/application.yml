@@ -9,6 +9,7 @@ spring:
       ddl-auto: validate
     open-in-view: false
   liquibase:
+    # Runs pending changesets on startup in every profile.
     change-log: classpath:db/changelog/db.changelog-master.yaml
 
 management:
@@ -16,6 +17,10 @@ management:
     web:
       exposure:
         include: health,info
+  endpoint:
+    health:
+      # Public callers see only UP/DOWN, never database or disk details.
+      show-details: never
 
 flexin:
   cors:
@@ -31,3 +36,26 @@ spring:
     url: ${DB_URL:jdbc:mysql://localhost:3306/flexin}
     username: ${DB_USER:flexin}
     password: ${DB_PASSWORD:flexin}
+
+---
+# Production on the CAS VM, behind the CAS reverse proxy
+# (flexin.cas.mcmaster.ca -> haproxy.cas.mcmaster.ca -> VM).
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    # No defaults: startup fails if any of these is missing.
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+server:
+  port: ${SERVER_PORT:8080}
+  # The proxy terminates TLS; trust its X-Forwarded-* headers for the original scheme and host.
+  forward-headers-strategy: framework
+
+flexin:
+  cors:
+    # None by default: the Android app sends no Origin header, so it doesn't need CORS.
+    allowed-origins: ${FLEXIN_CORS_ALLOWED_ORIGINS:}
