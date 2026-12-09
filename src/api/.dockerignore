@@ -1,0 +1,17 @@
+# Keep the build context small; the image builds the jar itself.
+target/
+.mvn/wrapper/maven-wrapper.jar
+HELP.md
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.apt_generated/
+.sts4-cache/
