@@ -1,13 +1,13 @@
 /**
- * Asset Module (MIS M7): this module provides functionality for 
+ * Asset Module (MIS M7): this module provides functionality for
  * managing asset information that can be exchanged (bought or
- * sold) by the user. Asset units are whole amoounts (i.e. 1 share,
+ * sold) by the user. Asset units are whole amounts (i.e. 1 share,
  * 2 bonds, etc.), and the price of each asset is expressed in FLX
  * with at most two decimal places.
- * 
+ *
  * This module is heavily used in the exchange tab/screen, and the
  * portfolio tab/screen. The exchange screen uses `asset` to get the
- * list of available assets and their details, while the portfolio 
+ * list of available assets and their details, while the portfolio
  * screen uses `asset` to get the details of the assets held by the user.
  *
  * The POC uses a hard-coded catalogue and derives available supply from
